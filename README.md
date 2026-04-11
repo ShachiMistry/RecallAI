@@ -1,5 +1,3 @@
-<div align="center">
-  <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
 
   # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**
@@ -95,6 +93,7 @@ graph LR
     C -->|SQLAlchemy| D[(SQLite/Postgres)]
     C -->|Retriever Service| E[Prompt Builder]
     E -->|Context Injection| A
+```
 
 ---
 

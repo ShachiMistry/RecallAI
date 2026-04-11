@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
 
-  # ContextBridge 🧠
+# ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

@@ -1,84 +1,125 @@
-# ContextBridge 🧠
+<div align="center">
+  <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
 
-ContextBridge is a production-quality, memory-augmented system for AI chat applications. It automatically captures, extracts, and organizes user memories from conversations to provide persistent, intelligent context for LLM-powered assistants.
+  # ContextBridge 🧠
+  **Connecting your AI conversations with persistent, intelligent memory.**
+
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
+  [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python)](https://www.python.org/)
+
+  [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
+</div>
+
+---
+
+## 📽️ Overview
+
+ContextBridge is a production-quality, memory-augmented system designed to bridge the gap between ephemeral chat sessions and persistent AI knowledge. By silently capturing and organizing "memories" from your conversations (like personal preferences and project context), it ensures your LLM assistants always have the right context at their fingertips.
 
 ---
 
 ## 🚀 Features
 
-### 🔍 Memory Engine
-- **Automated Extraction**: Passively identifies user preferences, projects, and facts using rule-based pattern matching.
-- **Intelligent Summarization**: Automatically generates concise session summaries every 10 messages to maintain conversational state.
-- **Deterministic Retrieval**: A weighted ranking system (70% Importance / 30% Recency) that identifies the most relevant context for new queries.
-- **Prompt Construction**: Formats retrieved data into compact, token-efficient blocks ready for LLM injection.
+### 🔍 Intelligent Memory Engine
+*   **Automated Extraction**: Passively identifies user preferences, projects, and facts using rule-based pattern matching.
+*   **Weighted Retrieval**: A sophisticated ranking system (70% Importance / 30% Recency) with keyword-based boosting.
+*   **Stateful Summarization**: Automatically generates session summaries to maintain context over long-running conversations.
+*   **Prompt Engineering**: Constructs token-efficient system blocks ready for seamless injection into any LLM prompt.
 
 ### 🛰️ Chrome Extension
-- **Real-Time Capture**: Silently scrapes ChatGPT conversations using a `MutationObserver`.
-- **Premium Side Panel**: A modern, glassmorphic UI to view, pin, and manage your memories directly within your browser.
-- **Automatic Sync**: Deduplicates and syncs messages across multiple sessions without user intervention.
+*   **Real-Time Capture**: Background scraping of ChatGPT sessions using high-performance `MutationObserver` logic.
+*   **Premium Side Panel**: A modern, glassmorphic UI built with macOS-inspired aesthetics for viewing and pinning memories.
+*   **Silent Synchronization**: Deduplicates and syncs messages across multiple browser sessions without interrupting your flow.
 
 ---
 
 ## 🛠️ Architecture
 
-- **Backend**: FastAPI (Python)
-- **Database**: PostgreSQL (via SQLAlchemy ORM, default to SQLite for MVP)
-- **Frontend**: Chrome Extension (Manifest V3, Vanilla JS/CSS)
-- **Design**: Premium Glassmorphic UI with macOS-inspired aesthetics.
+ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
+| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
+| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
+| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
+
+```mermaid
+graph LR
+    A[ChatGPT UI] -->|MutationObserver| B[Content Script]
+    B -->|REST API| C[FastAPI Backend]
+    C -->|SQLAlchemy| D[(SQLite/Postgres)]
+    C -->|Retriever Service| E[Prompt Builder]
+    E -->|Context Injection| A
+```
 
 ---
 
 ## 🏃 Getting Started
 
 ### 1. Backend Setup
-```bash
-# Navigate to backend
-cd contextbridge/backend
+1. Navigate to the backend directory:
+   ```bash
+   cd contextbridge/backend
+   ```
+2. Install dependencies:
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Initialize the environment:
+   ```bash
+   cp .env.example .env
+   ```
+4. Start the server:
+   ```bash
+   python3 -m uvicorn app.main:app --reload
+   ```
+   *The API will be available at `http://localhost:8000`. Documentation at `/docs`.*
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Run the server
-python3 -m uvicorn app.main:app --reload
-```
-The server will be available at `http://localhost:8000`. You can explore the API via `/docs`.
-
-### 2. Chrome Extension Setup
-1. Open Chrome and navigate to `chrome://extensions/`.
-2. Enable **Developer mode** (top right toggle).
-3. Click **Load unpacked**.
-4. Select the `contextbridge/extension` directory from this repository.
-5. Open ChatGPT and look for the **ContextBridge Sidebar** in your extensions panel!
+### 2. Extension Installation
+1. Open Chrome and go to `chrome://extensions/`.
+2. Enable **Developer mode**.
+3. Click **Load unpacked** and select the `/contextbridge/extension` directory.
+4. Open any ChatGPT conversation—ContextBridge will automatically begin capturing state.
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-contextbridge/
-  backend/            # FastAPI application
-    app/
-      models.py       # SQLAlchemy database models
-      schemas.py      # Pydantic validation schemas
-      crud.py         # Database operations
-      services/       # Extraction, Retrieval, & Prompt logic
-      routers/        # API Endpoints
-  extension/          # Chrome Extension
-    manifest.json     # Extension configuration
-    content.js        # DOM scraping logic
-    sidepanel.html    # Sidebar UI
-    styles.css        # Premium Glassmorphic styling
+.
+├── contextbridge/
+│   ├── backend/          # FastAPI server & logic
+│   │   ├── app/
+│   │   │   ├── services/ # Memory, Retrieval, & Prompt logic
+│   │   │   ├── routers/  # API entry points
+│   │   │   └── models/   # DB Schemas
+│   └── extension/        # Chrome Extension source
+│       ├── sidepanel/    # Dashboard UI
+│       └── content.js    # Scraper logic
+├── assets/               # README branding & visuals
+└── contextbridge.db      # Default SQLite database
 ```
 
 ---
 
 ## 🔮 Future Roadmap
-- **LLM-Based Extraction**: Replace regex rules with OpenAI/Claude for nuanced memory capture.
-- **Vector Search**: Transition to `pgvector` for semantic similarity retrieval.
-- **Multi-Platform**: Support for Claude.ai, Gemini, and local LLMs (Ollama).
-- **Encrypted Sync**: End-to-end encryption for user memories.
+
+- [ ] **Semantic Search**: Transition to Vector embeddings (pgvector) for nuanced retrieval.
+- [ ] **LLM-Based Extraction**: Integration with OpenAI/Claude for high-fidelity memory capture.
+- [ ] **Multi-Platform Support**: Expanding to Claude.ai and Gemini web interfaces.
+- [ ] **Encrypted Storage**: End-to-end encryption for sensitive user memories.
 
 ---
 
 ## 📄 License
-MIT License. Built with ❤️ for the future of agentic memory.
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+---
+
+<div align="center">
+  Built with ❤️ for the future of agentic memory.
+</div>

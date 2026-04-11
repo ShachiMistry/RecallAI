@@ -1,4 +1,4 @@
-<div align="center">
+<!-- <div align="center"> -->
   <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
 
 # ContextBridge 🧠

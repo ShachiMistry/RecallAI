@@ -1,35 +1,7 @@
 <!-- <div align="center"> -->
 <div align="center">
 
-graph TD
-    %% Styling for a premium look in Mermaid
-    classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:2px;
-    classDef core fill:#7c3aed,stroke:#8b5cf6,color:#fff,stroke-width:4px;
-    classDef session fill:#db2777,stroke:#ec4899,color:#fff,stroke-width:2px;
 
-    subgraph "User Identity & Preferences"
-        A[User Interests]:::user
-        B[Personalization Data]:::user
-        C[Cognitive Map]:::user
-    end
-
-    subgraph "ContextBridge Memory Engine"
-        D((<b>Core Graph</b>)):::core
-        E[Data Extraction]:::core
-        F[Context Flow]:::core
-    end
-
-    subgraph "Knowledge Retrieval"
-        G[Session 01: Summary]:::session
-        H[Session 02: Analysis]:::session
-        I[Session 03: Insights]:::session
-    end
-
-    A & B & C -.-> E
-    E --> D
-    D <--> F
-    F -.-> G & H & I
- 
 # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**
 

@@ -37,6 +37,15 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ## 🛠️ Architecture
 
+ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
+| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
+| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
+| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
+
 <div align="center">
 
 ```mermaid
@@ -77,15 +86,6 @@ F --> H
 F --> I
 ```
 </div>
-
-ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
-
-| Layer | Technology | Role |
-| :--- | :--- | :--- |
-| **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
-| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
-| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
-| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
 
 ---
 

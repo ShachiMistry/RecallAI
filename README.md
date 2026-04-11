@@ -1,5 +1,3 @@
-<div align="center">
-  <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
 
   # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**

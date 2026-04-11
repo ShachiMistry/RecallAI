@@ -37,6 +37,47 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ## 🛠️ Architecture
 
+<div align="center">
+
+```mermaid
+graph LR
+
+%% ONLY colors changed
+classDef user fill:#e5e7eb,stroke:#a78bfa,color:#111,stroke-width:1px;
+classDef core fill:#e5e7eb,stroke:#8b5cf6,color:#111,stroke-width:2px;
+classDef session fill:#ede9fe,stroke:#a78bfa,color:#111,stroke-width:1px;
+
+subgraph U["User Identity & Preferences"]
+    A[User Interests]:::user
+    B[Personalization]:::user
+    C[Cognitive Map]:::user
+end
+
+subgraph M["ContextBridge Memory"]
+    E[Data Extraction]:::core
+    D((Core Graph)):::core
+    F[Context Flow]:::core
+end
+
+subgraph K["Knowledge Retrieval"]
+    G[Session 01]:::session
+    H[Session 02]:::session
+    I[Session 03]:::session
+end
+
+A --> E
+B --> E
+C --> E
+
+E --> D
+D --> F
+
+F --> G
+F --> H
+F --> I
+```
+</div>
+
 ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
 
 | Layer | Technology | Role |
@@ -45,15 +86,6 @@ ContextBridge is built on a modern, decoupled architecture designed for speed an
 | **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
 | **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
 | **Styling** | Vanilla CSS | Premium Glassmorphic design system |
-
-```mermaid
-graph LR
-    A[ChatGPT UI] -->|MutationObserver| B[Content Script]
-    B -->|REST API| C[FastAPI Backend]
-    C -->|SQLAlchemy| D[(SQLite/Postgres)]
-    C -->|Retriever Service| E[Prompt Builder]
-    E -->|Context Injection| A
-```
 
 ---
 

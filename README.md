@@ -106,6 +106,15 @@ graph LR
 
 ---
 
+## 🔮 Future Scope
+
+- [ ] **Vector Embeddings**: Transition to semantic search (pgvector) for more nuanced memory retrieval.
+- [ ] **LLM Extraction**: Integrate OpenAI/Claude APIs for high-fidelity, autonomous memory detection.
+- [ ] **Multi-Platform**: Support for Claude.ai, Gemini, and local LLM interfaces (Ollama).
+- [ ] **Privacy First**: Implement client-side encryption for secure, locally-owned memory storage.
+
+---
+
 ## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.

@@ -1,35 +1,3 @@
-graph TD
-
-classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:2px;
-classDef core fill:#7c3aed,stroke:#8b5cf6,color:#fff,stroke-width:4px;
-classDef session fill:#db2777,stroke:#ec4899,color:#fff,stroke-width:2px;
-
-subgraph User_Identity_and_Preferences
-    A[User Interests]:::user
-    B[Personalization Data]:::user
-    C[Cognitive Map]:::user
-end
-
-subgraph ContextBridge_Memory_Engine
-    D((Core Graph)):::core
-    E[Data Extraction]:::core
-    F[Context Flow]:::core
-end
-
-subgraph Knowledge_Retrieval
-    G[Session 01 Summary]:::session
-    H[Session 02 Analysis]:::session
-    I[Session 03 Insights]:::session
-end
-
-A --> E
-B --> E
-C --> E
-E --> D
-D --> F
-F --> G
-F --> H
-F --> I
 
 # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**

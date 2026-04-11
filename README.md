@@ -5,8 +5,9 @@
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
   [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
+  [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python)](https://www.python.org/)
 
-  [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
+  [Features](#-features) | [System Flow](#-system-flow) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
 </div>
 
 ---
@@ -32,26 +33,43 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ---
 
-## 🛠️ Architecture
-
-ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
-
-```mermaid
-graph LR
-    A[User Message] --> B{Memory Engine}
-    B --> C[(User Memories)]
-    B --> D[(Session Summaries)]
-    C & D --> E[Context Retrieval]
-    E --> F[Prompt Builder]
-    F --> G[Augmented LLM Prompt]
-```
+## 🛠️ Tech Stack
 
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
 | **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
-| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
-| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
-| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
+| **Database** | PostgreSQL / SQLite | Persistent storage |
+| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel |
+| **Logic** | Rule-Based Regex | Memory extraction |
+
+---
+
+## 🔄 System Flow
+
+```mermaid
+graph TD
+    subgraph Browser [Chrome Browser]
+        A[ChatGPT Interface] -->|DOM Change| B[Content Script]
+        B -->|Message Sync| C[Extension Hub]
+        G[Side Panel] -->|Fetch| H[Context View]
+    end
+
+    subgraph Server [FastAPI Backend]
+        C -->|POST /messages| D[Logic Engine]
+        D -->|Extract| E[Memory Service]
+        D -->|Summarize| F[Summarizer]
+        E -->|Store| DB[(Database)]
+        F -->|Store| DB
+    end
+
+    subgraph Retrieval [Retrieval Loop]
+        A -->|User Query| B
+        C -->|GET /retrieve| R[Retriever]
+        DB --> R
+        R -->|Ranked Context| P[Prompt Builder]
+        P -->|Injected Prompt| A
+    end
+```
 
 ---
 

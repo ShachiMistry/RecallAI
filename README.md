@@ -1,7 +1,6 @@
 <!-- <div align="center"> -->
 <div align="center">
 
-```mermaid
 graph TD
     %% Styling for a premium look in Mermaid
     classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:2px;
@@ -30,8 +29,6 @@ graph TD
     E --> D
     D <--> F
     F -.-> G & H & I
-
-
  
 # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**

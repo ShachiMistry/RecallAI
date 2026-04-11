@@ -35,47 +35,6 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ## 🛠️ Architecture
 
-
-graph TD
-
-%% ==== STYLES ====
-classDef user fill:#2563eb,stroke:#3b82f6,color:#ffffff,stroke-width:2px;
-classDef core fill:#7c3aed,stroke:#8b5cf6,color:#ffffff,stroke-width:4px;
-classDef session fill:#db2777,stroke:#ec4899,color:#ffffff,stroke-width:2px;
-
-%% ==== USER LAYER ====
-subgraph U["User Identity & Preferences"]
-    A[User Interests]:::user
-    B[Personalization Data]:::user
-    C[Cognitive Map]:::user
-end
-
-%% ==== CORE ENGINE ====
-subgraph M["ContextBridge Memory Engine"]
-    D((Core Graph)):::core
-    E[Data Extraction]:::core
-    F[Context Flow]:::core
-end
-
-%% ==== RETRIEVAL LAYER ====
-subgraph K["Knowledge Retrieval"]
-    G[Session 01 Summary]:::session
-    H[Session 02 Analysis]:::session
-    I[Session 03 Insights]:::session
-end
-
-%% ==== FLOW ====
-A --> E
-B --> E
-C --> E
-
-E --> D
-D --> F
-
-F --> G
-F --> H
-F --> I
-
 ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
 
 | Layer | Technology | Role |

@@ -35,38 +35,33 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ## 🛠️ Architecture
 
-## 🛠️ Architecture
 
 ```mermaid
 graph LR
 
-%% styles (slightly thinner for compact look)
-classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:1px;
-classDef core fill:#7c3aed,stroke:#8b5cf6,color:#fff,stroke-width:2px;
-classDef session fill:#db2777,stroke:#ec4899,color:#fff,stroke-width:1px;
+%% ONLY colors changed
+classDef user fill:#e5e7eb,stroke:#a78bfa,color:#111,stroke-width:1px;
+classDef core fill:#e5e7eb,stroke:#8b5cf6,color:#111,stroke-width:2px;
+classDef session fill:#ede9fe,stroke:#a78bfa,color:#111,stroke-width:1px;
 
-%% user layer
 subgraph U["User Identity & Preferences"]
     A[User Interests]:::user
     B[Personalization]:::user
     C[Cognitive Map]:::user
 end
 
-%% memory engine
 subgraph M["ContextBridge Memory"]
     E[Data Extraction]:::core
     D((Core Graph)):::core
     F[Context Flow]:::core
 end
 
-%% retrieval
 subgraph K["Knowledge Retrieval"]
     G[Session 01]:::session
     H[Session 02]:::session
     I[Session 03]:::session
 end
 
-%% flow
 A --> E
 B --> E
 C --> E

@@ -38,35 +38,42 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 ## 🛠️ Architecture
 
 ```mermaid
-graph TD
+graph LR
 
-classDef user fill:#2563eb,stroke:#3b82f6,color:#ffffff,stroke-width:2px;
-classDef core fill:#7c3aed,stroke:#8b5cf6,color:#ffffff,stroke-width:4px;
-classDef session fill:#db2777,stroke:#ec4899,color:#ffffff,stroke-width:2px;
+%% styles (slightly thinner for compact look)
+classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:1px;
+classDef core fill:#7c3aed,stroke:#8b5cf6,color:#fff,stroke-width:2px;
+classDef session fill:#db2777,stroke:#ec4899,color:#fff,stroke-width:1px;
 
+%% user layer
 subgraph U["User Identity & Preferences"]
     A[User Interests]:::user
-    B[Personalization Data]:::user
+    B[Personalization]:::user
     C[Cognitive Map]:::user
 end
 
-subgraph M["ContextBridge Memory Engine"]
-    D((Core Graph)):::core
+%% memory engine
+subgraph M["ContextBridge Memory"]
     E[Data Extraction]:::core
+    D((Core Graph)):::core
     F[Context Flow]:::core
 end
 
+%% retrieval
 subgraph K["Knowledge Retrieval"]
-    G[Session 01 Summary]:::session
-    H[Session 02 Analysis]:::session
-    I[Session 03 Insights]:::session
+    G[Session 01]:::session
+    H[Session 02]:::session
+    I[Session 03]:::session
 end
 
+%% flow
 A --> E
 B --> E
 C --> E
+
 E --> D
 D --> F
+
 F --> G
 F --> H
 F --> I

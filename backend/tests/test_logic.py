@@ -1,7 +1,8 @@
 import sys
 import os
 from sqlalchemy.orm import Session
-from app.db import SessionLocal, engine
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from app.core.db import SessionLocal, engine
 from app import models, schemas
 from app.services.memory_extractor import MemoryExtractor
 from app.services.retriever import Retriever

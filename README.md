@@ -1,5 +1,37 @@
+<div align="center">
 
-# ContextBridge 🧠
+```mermaid
+graph TD
+    %% Styling for a premium look in Mermaid
+    classDef user fill:#2563eb,stroke:#3b82f6,color:#fff,stroke-width:2px;
+    classDef core fill:#7c3aed,stroke:#8b5cf6,color:#fff,stroke-width:4px;
+    classDef session fill:#db2777,stroke:#ec4899,color:#fff,stroke-width:2px;
+
+    subgraph "User Identity & Preferences"
+        A[User Interests]:::user
+        B[Personalization Data]:::user
+        C[Cognitive Map]:::user
+    end
+
+    subgraph "ContextBridge Memory Engine"
+        D((<b>Core Graph</b>)):::core
+        E[Data Extraction]:::core
+        F[Context Flow]:::core
+    end
+
+    subgraph "Knowledge Retrieval"
+        G[Session 01: Summary]:::session
+        H[Session 02: Analysis]:::session
+        I[Session 03: Insights]:::session
+    end
+
+    A & B & B & C -.-> E
+    E --> D
+    D <--> F
+    F -.-> G & H & I
+```
+
+  # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
@@ -33,48 +65,7 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ---
 
-## 🛠️ Architecture
-
-
-```mermaid
-graph LR
-
-%% ONLY colors changed
-classDef user fill:#e5e7eb,stroke:#a78bfa,color:#111,stroke-width:1px;
-classDef core fill:#e5e7eb,stroke:#8b5cf6,color:#111,stroke-width:2px;
-classDef session fill:#ede9fe,stroke:#a78bfa,color:#111,stroke-width:1px;
-
-subgraph U["User Identity & Preferences"]
-    A[User Interests]:::user
-    B[Personalization]:::user
-    C[Cognitive Map]:::user
-end
-
-subgraph M["ContextBridge Memory"]
-    E[Data Extraction]:::core
-    D((Core Graph)):::core
-    F[Context Flow]:::core
-end
-
-subgraph K["Knowledge Retrieval"]
-    G[Session 01]:::session
-    H[Session 02]:::session
-    I[Session 03]:::session
-end
-
-A --> E
-B --> E
-C --> E
-
-E --> D
-D --> F
-
-F --> G
-F --> H
-F --> I
-```
-
-ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
+## 🛠️ Tech Stack
 
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
@@ -99,7 +90,7 @@ graph LR
 ### 1. Backend Setup
 1. Navigate to the backend directory:
    ```bash
-   cd contextbridge/backend
+   cd backend
    ```
 2. Install dependencies:
    ```bash
@@ -107,7 +98,8 @@ graph LR
    ```
 3. Initialize the environment:
    ```bash
-   cp .env.example .env
+   # Create a .env file with DATABASE_URL=sqlite:///./db/contextbridge.db
+   echo "DATABASE_URL=sqlite:///./db/contextbridge.db" > .env
    ```
 4. Start the server:
    ```bash
@@ -118,7 +110,7 @@ graph LR
 ### 2. Extension Installation
 1. Open Chrome and go to `chrome://extensions/`.
 2. Enable **Developer mode**.
-3. Click **Load unpacked** and select the `/contextbridge/extension` directory.
+3. Click **Load unpacked** and select the `/extension` directory.
 4. Open any ChatGPT conversation—ContextBridge will automatically begin capturing state.
 
 ---
@@ -127,17 +119,18 @@ graph LR
 
 ```text
 .
-├── contextbridge/
-│   ├── backend/          # FastAPI server & logic
-│   │   ├── app/
-│   │   │   ├── services/ # Memory, Retrieval, & Prompt logic
-│   │   │   ├── routers/  # API entry points
-│   │   │   └── models/   # DB Schemas
-│   └── extension/        # Chrome Extension source
-│       ├── sidepanel/    # Dashboard UI
-│       └── content.js    # Scraper logic
-├── assets/               # README branding & visuals
-└── contextbridge.db      # Default SQLite database
+├── backend/              # FastAPI server & logic
+│   ├── app/
+│   │   ├── core/         # DB & CRUD
+│   │   ├── services/     # Memory, Retrieval, & Prompt logic
+│   │   ├── routers/      # API entry points
+│   │   └── models/       # DB Schemas
+├── extension/            # Chrome Extension source
+│   ├── src/              # Logic & UI
+│   └── manifest.json
+├── db/                   # Database storage
+├── Dockerfile            # Production build
+└── README.md             # This file
 ```
 
 ---

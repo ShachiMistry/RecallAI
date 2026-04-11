@@ -1,7 +1,8 @@
 import datetime
 from sqlalchemy.orm import Session
 from typing import List, Dict
-from .. import models, schemas, crud
+from .. import models, schemas
+from ..core import crud
 
 class Retriever:
     @staticmethod

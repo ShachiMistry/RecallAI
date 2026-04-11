@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy.orm import Session
-from . import models, schemas, db
-from .db import engine, get_db
+from . import models, schemas
+from .core.db import engine, get_db
 
 # Create tables
 models.Base.metadata.create_all(bind=engine)

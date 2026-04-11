@@ -1,7 +1,8 @@
 import re
 from typing import List, Optional
 from sqlalchemy.orm import Session
-from .. import crud, schemas, models
+from ..core import crud
+from .. import schemas, models
 
 class MemoryExtractor:
     @staticmethod

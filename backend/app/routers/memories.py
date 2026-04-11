@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from .. import crud, schemas, db, models
+from ..core import crud, db
+from .. import schemas, models
 from ..services.retriever import Retriever
 from ..services.prompt_builder import PromptBuilder
 

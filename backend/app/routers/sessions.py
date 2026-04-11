@@ -1,7 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from typing import List
-from .. import crud, schemas, db
+from ..core import crud, db
+from .. import schemas
 from ..services.summarizer import Summarizer
 
 router = APIRouter()

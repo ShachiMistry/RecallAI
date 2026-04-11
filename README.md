@@ -6,16 +6,6 @@
   [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
   [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
 
-  ```mermaid
-  graph TD
-      A[User Message] --> B{Memory Engine}
-      B -->|Extraction| C[(User Memories)]
-      B -->|Summarization| D[(Session Summaries)]
-      C & D --> E[Context Retrieval]
-      E --> F[Prompt Builder]
-      F --> G[Augmented LLM Prompt]
-  ```
-
   [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
 </div>
 
@@ -46,21 +36,22 @@ ContextBridge is a production-quality, memory-augmented system designed to bridg
 
 ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
 
+```mermaid
+graph LR
+    A[User Message] --> B{Memory Engine}
+    B --> C[(User Memories)]
+    B --> D[(Session Summaries)]
+    C & D --> E[Context Retrieval]
+    E --> F[Prompt Builder]
+    F --> G[Augmented LLM Prompt]
+```
+
 | Layer | Technology | Role |
 | :--- | :--- | :--- |
 | **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
 | **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
 | **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
 | **Styling** | Vanilla CSS | Premium Glassmorphic design system |
-
-```mermaid
-graph LR
-    A[ChatGPT UI] -->|MutationObserver| B[Content Script]
-    B -->|REST API| C[FastAPI Backend]
-    C -->|SQLAlchemy| D[(SQLite/Postgres)]
-    C -->|Retriever Service| E[Prompt Builder]
-    E -->|Context Injection| A
-```
 
 ---
 

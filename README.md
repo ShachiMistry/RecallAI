@@ -1,13 +1,20 @@
 <div align="center">
-  <img src="assets/banner.png" alt="ContextBridge Banner" width="800">
-
   # ContextBridge 🧠
   **Connecting your AI conversations with persistent, intelligent memory.**
 
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
   [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
-  [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python)](https://www.python.org/)
+
+  ```mermaid
+  graph TD
+      A[User Message] --> B{Memory Engine}
+      B -->|Extraction| C[(User Memories)]
+      B -->|Summarization| D[(Session Summaries)]
+      C & D --> E[Context Retrieval]
+      E --> F[Prompt Builder]
+      F --> G[Augmented LLM Prompt]
+  ```
 
   [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
 </div>

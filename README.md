@@ -16,6 +16,14 @@
 
 ContextBridge is a production-quality, memory-augmented system designed to bridge the gap between ephemeral chat sessions and persistent AI knowledge. By silently capturing and organizing "memories" from your conversations (like personal preferences and project context), it ensures your LLM assistants always have the right context at their fingertips.
 
+graph LR
+    A[ChatGPT UI] -->|MutationObserver| B[Content Script]
+    B -->|REST API| C[FastAPI Backend]
+    C -->|SQLAlchemy| D[(SQLite/Postgres)]
+    C -->|Retriever Service| E[Prompt Builder]
+    E -->|Context Injection| A
+
+
 ---
 
 ## 🚀 Features

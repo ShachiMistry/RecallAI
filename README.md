@@ -1,5 +1,52 @@
 <div align="center">
 
+  # ContextBridge 🧠
+  **Connecting your AI conversations with persistent, intelligent memory.**
+
+  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+  [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
+  [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
+  [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python)](https://www.python.org/)
+
+  [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
+</div>
+
+---
+
+## 📽️ Overview
+
+ContextBridge is a production-quality, memory-augmented system designed to bridge the gap between ephemeral chat sessions and persistent AI knowledge. By silently capturing and organizing "memories" from your conversations (like personal preferences and project context), it ensures your LLM assistants always have the right context at their fingertips.
+
+---
+
+## 🚀 Features
+
+### 🔍 Intelligent Memory Engine
+*   **Automated Extraction**: Passively identifies user preferences, projects, and facts using rule-based pattern matching.
+*   **Weighted Retrieval**: A sophisticated ranking system (70% Importance / 30% Recency) with keyword-based boosting.
+*   **Stateful Summarization**: Automatically generates session summaries to maintain context over long-running conversations.
+*   **Prompt Engineering**: Constructs token-efficient system blocks ready for seamless injection into any LLM prompt.
+
+### 🛰️ Chrome Extension
+*   **Real-Time Capture**: Background scraping of ChatGPT sessions using high-performance `MutationObserver` logic.
+*   **Premium Side Panel**: A modern, glassmorphic UI built with macOS-inspired aesthetics for viewing and pinning memories.
+*   **Silent Synchronization**: Deduplicates and syncs messages across multiple browser sessions without interrupting your flow.
+
+---
+
+## 🛠️ Architecture
+
+ContextBridge is built on a modern, decoupled architecture designed for speed and reliability.
+
+| Layer | Technology | Role |
+| :--- | :--- | :--- |
+| **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
+| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
+| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
+| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
+
+<div align="center">
+
 ```mermaid
 graph LR
 
@@ -37,59 +84,7 @@ F --> G
 F --> H
 F --> I
 ```
-
-  # ContextBridge 🧠
-  **Connecting your AI conversations with persistent, intelligent memory.**
-
-  [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-  [![FastAPI](https://img.shields.io/badge/FastAPI-005571?style=flat&logo=fastapi)](https://fastapi.tiangolo.com/)
-  [![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?style=flat&logo=google-chrome)](https://developer.chrome.com/docs/extensions/)
-  [![Python](https://img.shields.io/badge/Python-3.9+-3776AB?style=flat&logo=python)](https://www.python.org/)
-
-  [Features](#-features) | [Architecture](#-architecture) | [Getting Started](#-getting-started) | [Future Roadmap](#-future-roadmap)
 </div>
-
----
-
-## 📽️ Overview
-
-ContextBridge is a production-quality, memory-augmented system designed to bridge the gap between ephemeral chat sessions and persistent AI knowledge. By silently capturing and organizing "memories" from your conversations (like personal preferences and project context), it ensures your LLM assistants always have the right context at their fingertips.
-
----
-
-## 🚀 Features
-
-### 🔍 Intelligent Memory Engine
-*   **Automated Extraction**: Passively identifies user preferences, projects, and facts using rule-based pattern matching.
-*   **Weighted Retrieval**: A sophisticated ranking system (70% Importance / 30% Recency) with keyword-based boosting.
-*   **Stateful Summarization**: Automatically generates session summaries to maintain context over long-running conversations.
-*   **Prompt Engineering**: Constructs token-efficient system blocks ready for seamless injection into any LLM prompt.
-
-### 🛰️ Chrome Extension
-*   **Real-Time Capture**: Background scraping of ChatGPT sessions using high-performance `MutationObserver` logic.
-*   **Premium Side Panel**: A modern, glassmorphic UI built with macOS-inspired aesthetics for viewing and pinning memories.
-*   **Silent Synchronization**: Deduplicates and syncs messages across multiple browser sessions without interrupting your flow.
-
----
-
-## 🛠️ Tech Stack
-
-| Layer | Technology | Role |
-| :--- | :--- | :--- |
-| **Backend** | Python / FastAPI | Core logic, REST API, & Processing |
-| **Database** | PostgreSQL / SQLite | Persistent storage for memories & messages |
-| **Frontend** | Manifest V3 / Vanilla JS | Chrome extension & Side Panel UI |
-| **Styling** | Vanilla CSS | Premium Glassmorphic design system |
-
-```mermaid
-graph LR
-    classDef minimal fill:#f3f4f6,stroke:#9ca3af,color:#374151,stroke-width:1px;
-    A[ChatGPT]:::minimal --> B[Extension]:::minimal
-    B --> C[FastAPI]:::minimal
-    C --> D[(SQLite)]:::minimal
-    C --> E[Prompt]:::minimal
-    E --> A
-```
 
 ---
 
